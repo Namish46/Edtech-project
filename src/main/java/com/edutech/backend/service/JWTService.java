@@ -6,12 +6,9 @@ import org.springframework.stereotype.Service;
 
 import java.security.Key;
 import java.util.Date;
-
 @Service
 public class JWTService {
-
-    private static final String SECRET_KEY =
-            "THIS_IS_A_VERY_LONG_SECRET_KEY_FOR_HS256_123456";
+    private static final String SECRET_KEY ="THIS_IS_A_VERY_LONG_SECRET_KEY_FOR_HS256_123456";
     private static final long EXPIRATION_TIME = 1000 * 60 * 60 * 10;
     private final Key key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
     public String generateToken(String email) {
@@ -35,7 +32,6 @@ public class JWTService {
             return false;
         }
     }
-
     public String extractEmail(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
