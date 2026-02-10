@@ -25,8 +25,8 @@ public class AuthController {
         String email = request.get("email");
         String password = request.get("password");
 
-        Optional<Admin> adminOpt = adminRepository.findByEmail(email);
-        if (adminOpt.isPresent() && adminOpt.get().getPassword().equals(password)) {
+        Optional<Admin> adminOption = adminRepository.findByEmail(email);
+        if (adminOption.isPresent() && adminOption.get().getPassword().equals(password)) {
             String token = jwtService.generateToken(email);
             return Map.of("token", token);
         } else {
