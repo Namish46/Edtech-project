@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/students")
@@ -14,6 +15,10 @@ public class StudentController {
     private final StudentRepository studentRepository;
     public StudentController(StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+    }
+    @GetMapping
+    public List<Student> getAllStudents() {
+        return studentRepository.findAll();
     }
 
     // Create new student
@@ -42,4 +47,5 @@ public class StudentController {
         studentRepository.save(student);
         return ResponseEntity.ok("Student created successfully");
     }
+
 }
