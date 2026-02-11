@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/students")
@@ -53,6 +54,19 @@ public class StudentController {
     public List<Student> searchStudents(@RequestParam String name) {
         return studentRepository.findByFullNameContainingIgnoreCase(name);
     }
+
+    // Delete student by ID using request parameter
+    @DeleteMapping("/delete")
+    public ResponseEntity<String> deleteStudent(@RequestParam UUID id) {
+        if (studentRepository.existsById(id)) {
+            studentRepository.deleteById(id);
+            return ResponseEntity.ok("Student deleted successfully");
+        } else {
+            return ResponseEntity.status(404).body("Student not found");
+        }
+    }
+
+
 
 
 }
