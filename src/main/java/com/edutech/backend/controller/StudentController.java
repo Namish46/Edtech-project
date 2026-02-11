@@ -48,4 +48,11 @@ public class StudentController {
         return ResponseEntity.ok("Student created successfully");
     }
 
+    // Search students by name implemented
+    @GetMapping("/search")
+    public List<Student> searchStudents(@RequestParam String name) {
+        return studentRepository.findByFullNameContainingIgnoreCase(name);
+    }
+
+
 }
